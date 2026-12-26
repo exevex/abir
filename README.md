@@ -2,7 +2,7 @@
 
 A ground-up static HTML, CSS, and JavaScript rebuild of [https://gfjc.in](https://gfjc.in) (**Guidance Foundation**, Talai, Jarur, Raghunathganj, Murshidabad, West Bengal – 742235 | CBSE Affiliation No. `2430300` | School No. `16053`).
 
-**Live Site (GitHub Pages):** https://abirzzzzx.github.io/guidance-foundation/
+**Live Site (GitHub Pages):** https://exevex.github.io/guidance-foundation/
 
 ## Highlights
 

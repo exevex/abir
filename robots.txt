@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://abirzzzzx.github.io/guidance-foundation/sitemap.xml
+Sitemap: https://exevex.github.io/guidance-foundation/sitemap.xml
