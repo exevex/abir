@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Guidance Foundation — Core Interactivity, Theme, Search, Motion & Forms
+   Guidance Foundation — Core Interactivity (v2)
+   Theme, Scroll Progress, Desktop Mega-Nav, Mobile Drawer & Tab Bar,
+   Touch-Swipe Hero Stage, Search, Counters, Lightbox & Mailto Forms.
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,11 +11,10 @@
   const rootPrefix = document.body.dataset.root || "./";
   const OFFICE_EMAIL = "office.guidancefoundation@gmail.com";
 
-  // Enable reveal animations only when JS runs
   root.classList.add("js-ready");
 
   /* ------------------------------------------------------------------------
-     1. THEME (Light / Dark) with system preference + localStorage persistence
+     1. THEME (Light / Dark)
   ------------------------------------------------------------------------ */
   const THEME_KEY = "gf_theme";
   const getPreferredTheme = () => {
@@ -32,8 +33,8 @@
       const sun = btn.querySelector(".icon-sun");
       const moon = btn.querySelector(".icon-moon");
       if (sun && moon) {
-        sun.style.display = isDark ? "block" : "none";
-        moon.style.display = isDark ? "none" : "block";
+        sun.style.display = isDark ? "inline-block" : "none";
+        moon.style.display = isDark ? "none" : "inline-block";
       }
     });
   };
@@ -49,15 +50,21 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. STICKY HEADER SHADOW & BACK TO TOP
+     2. STICKY HEADER, SCROLL PROGRESS BAR & BACK TO TOP
   ------------------------------------------------------------------------ */
   const header = document.querySelector(".site-header");
   const backToTop = document.getElementById("backToTop");
+  const progressBar = document.getElementById("scrollProgressBar");
 
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle("is-scrolled", y > 18);
-    if (backToTop) backToTop.classList.toggle("is-visible", y > 420);
+    if (header) header.classList.toggle("is-scrolled", y > 14);
+    if (backToTop) backToTop.classList.toggle("is-visible", y > 380);
+    if (progressBar) {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -69,7 +76,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. DESKTOP DROPDOWNS (Keyboard & Click Accessible)
+     3. DESKTOP MEGA-DROPDOWNS
   ------------------------------------------------------------------------ */
   const navItems = document.querySelectorAll(".nav-item[data-dropdown]");
   const closeAllDropdowns = (except) => {
@@ -101,11 +108,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. MOBILE DRAWER
+     4. MOBILE DRAWER (Opened by top bar button OR bottom tab bar Menu button)
   ------------------------------------------------------------------------ */
   const drawer = document.getElementById("mobileDrawer");
   const drawerBackdrop = document.getElementById("drawerBackdrop");
-  const openDrawerBtn = document.getElementById("openDrawerBtn");
   const closeDrawerBtn = document.getElementById("closeDrawerBtn");
 
   const setDrawer = (open) => {
@@ -114,16 +120,22 @@
     drawerBackdrop.classList.toggle("is-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
     document.body.style.overflow = open ? "hidden" : "";
-    if (openDrawerBtn) openDrawerBtn.setAttribute("aria-expanded", String(open));
+    document.querySelectorAll("[data-open-drawer]").forEach((b) => {
+      b.setAttribute("aria-expanded", String(open));
+    });
     if (open && closeDrawerBtn) closeDrawerBtn.focus();
   };
 
-  if (openDrawerBtn) openDrawerBtn.addEventListener("click", () => setDrawer(true));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-drawer]")) {
+      setDrawer(true);
+    }
+  });
   if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", () => setDrawer(false));
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawer(false));
 
   /* ------------------------------------------------------------------------
-     5. SITE SEARCH MODAL (Keyboard shortcut / or Ctrl+K)
+     5. MODALS & CLIENT-SIDE SITE SEARCH
   ------------------------------------------------------------------------ */
   const searchModal = document.getElementById("searchModal");
   const searchInput = document.getElementById("siteSearchInput");
@@ -197,12 +209,8 @@
       if (firstInput) setTimeout(() => firstInput.focus(), 40);
     }
     const closeBtn = e.target.closest("[data-close-modal]");
-    if (closeBtn) {
-      closeModal(closeBtn.closest(".modal"));
-    }
-    if (e.target.classList && e.target.classList.contains("modal")) {
-      closeModal(e.target);
-    }
+    if (closeBtn) closeModal(closeBtn.closest(".modal"));
+    if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target);
   });
 
   if (searchInput) {
@@ -224,7 +232,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. SCROLL REVEAL & FACT COUNTERS
+     6. SCROLL REVEALS & VERIFIED FACT COUNTERS
   ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && !reducedMotion) {
@@ -239,17 +247,18 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     revealEls.forEach((el) => revObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-revealed"));
   }
 
-  // Animated Counters (only for verified site facts)
   const formatCounter = (val, decimals, useComma, suffix) => {
     const fixed = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
-    const formatted = useComma ? Number(fixed).toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : fixed;
+    const formatted = useComma
+      ? Number(fixed).toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : fixed;
     return `${formatted}${suffix}`;
   };
 
@@ -263,13 +272,12 @@
       return;
     }
     const startVal = parseFloat(el.dataset.start || "0");
-    const duration = 1200;
+    const duration = 1250;
     const startTime = performance.now();
     const tick = (now) => {
       const p = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      const current = startVal + (target - startVal) * eased;
-      el.textContent = formatCounter(current, decimals, useComma, suffix);
+      el.textContent = formatCounter(startVal + (target - startVal) * eased, decimals, useComma, suffix);
       if (p < 1) requestAnimationFrame(tick);
       else el.textContent = formatCounter(target, decimals, useComma, suffix);
     };
@@ -287,7 +295,7 @@
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.28 }
     );
     counters.forEach((el) => cntObs.observe(el));
   } else {
@@ -295,14 +303,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. HERO SLIDESHOW (Home)
+     7. HERO SLIDESHOW WITH NEXT/PREV + MOBILE TOUCH SWIPE
   ------------------------------------------------------------------------ */
   const heroStage = document.querySelector("[data-hero-stage]");
   if (heroStage) {
     const slides = Array.from(heroStage.querySelectorAll(".hero-slide"));
     const dots = Array.from(heroStage.querySelectorAll(".hero-dot"));
     const captionEl = heroStage.querySelector(".hero-stage__caption");
-    const pauseBtn = heroStage.querySelector(".hero-stage__pause");
+    const pauseBtn = heroStage.querySelector("[data-hero-pause]");
+    const prevBtn = heroStage.querySelector("[data-hero-prev]");
+    const nextBtn = heroStage.querySelector("[data-hero-next]");
     let idx = 0;
     let paused = reducedMotion;
     let timer = null;
@@ -319,15 +329,12 @@
 
     const startTimer = () => {
       clearInterval(timer);
-      if (!paused) timer = setInterval(() => showSlide(idx + 1), 5200);
+      if (!paused) timer = setInterval(() => showSlide(idx + 1), 5000);
     };
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        showSlide(i);
-        startTimer();
-      });
-    });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => { showSlide(i); startTimer(); }));
+    if (prevBtn) prevBtn.addEventListener("click", () => { showSlide(idx - 1); startTimer(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { showSlide(idx + 1); startTimer(); });
 
     if (pauseBtn) {
       pauseBtn.textContent = paused ? "Play" : "Pause";
@@ -339,20 +346,29 @@
       });
     }
 
+    // Touch swipe for mobile view
+    let touchStartX = 0;
+    heroStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    heroStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        showSlide(dx < 0 ? idx + 1 : idx - 1);
+        startTimer();
+      }
+    }, { passive: true });
+
     showSlide(0);
     startTimer();
   }
 
   /* ------------------------------------------------------------------------
-     8. FILTERABLE GRIDS (Facilities, Gallery, Syllabus Search)
+     8. FILTERABLE GRIDS & SYLLABUS FILTER
   ------------------------------------------------------------------------ */
   document.querySelectorAll("[data-filter-group]").forEach((group) => {
     const buttons = group.querySelectorAll("[data-filter]");
-    const targetId = group.dataset.filterGroup;
-    const container = document.getElementById(targetId);
+    const container = document.getElementById(group.dataset.filterGroup);
     if (!container) return;
     const items = container.querySelectorAll("[data-category]");
-
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const cat = btn.dataset.filter;
@@ -365,7 +381,6 @@
     });
   });
 
-  // Syllabus instant filter
   const syllabusFilter = document.getElementById("syllabusFilter");
   if (syllabusFilter) {
     const rows = document.querySelectorAll("#syllabusTable tbody tr");
@@ -378,7 +393,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. LIGHTBOX (Photo Gallery & Fee Chart)
+     9. LIGHTBOX & YOUTUBE CLICK-TO-LOAD FACADES
   ------------------------------------------------------------------------ */
   const lightbox = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -395,9 +410,6 @@
     openModal(lightbox);
   });
 
-  /* ------------------------------------------------------------------------
-     10. YOUTUBE CLICK-TO-LOAD FACADES
-  ------------------------------------------------------------------------ */
   document.querySelectorAll(".yt-lite[data-yt-id]").forEach((el) => {
     const activate = () => {
       const id = el.dataset.ytId;
@@ -416,14 +428,12 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. PREFILLED MAILTO FORMS (Enquiry, Contact, Career)
-         All forms open a prefilled email to office.guidancefoundation@gmail.com
+     10. PREFILLED MAILTO FORMS (office.guidancefoundation@gmail.com)
   ------------------------------------------------------------------------ */
   document.querySelectorAll("form[data-mailto-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       let valid = true;
-
       form.querySelectorAll(".field").forEach((f) => f.classList.remove("has-error"));
 
       form.querySelectorAll("[required]").forEach((input) => {
@@ -475,10 +485,8 @@
       const body = lines.join("\n");
       const mailtoUrl = `mailto:${OFFICE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      // Trigger user's email client
       window.location.href = mailtoUrl;
 
-      // Also display helpful confirmation + fallback copy/open box
       const fallback = form.querySelector(".mail-fallback");
       if (fallback) {
         fallback.classList.add("is-visible");
