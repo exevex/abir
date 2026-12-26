@@ -18,7 +18,7 @@ Full details are also published on [`audit.html`](./audit.html):
 
 1. **Teacher Coordinator Phone Conflict:** Listed as `7409918715` in the `gfjc.in` header and `7407918715` in the `gfjc.in` footer. Both are preserved and explicitly flagged on the Contact page and footer.
 2. **Broken Origin Dynamic APIs:** `about/getTeachers`, `gallery/getGalleryEvents`, `notice/getNotices`, `home/getNotices`, and `career/getCareerPost` currently return HTTP 401 (`API key is required`) or error on `gfjc.in`. Static equivalents (official `faculty_updated.pdf`, 12 school photos, 4 events, official Admission Notice poster, and Academic Calendar PDF) are provided locally.
-3. **Broken Origin Portrait:** `assets/img/guidance-images/principal.jpg` returns an HTML fallback on `gfjc.in`; the official school crest is used alongside Principal Sudip Kumar Patra (M.Sc., B.Ed).
+3. **Broken Origin Portrait:** `assets/img/guidance-images/principal.jpg` returns an HTML fallback on `gfjc.in`; the official school crest is used alongside Principal Easar Ahmed (M.Sc., B.Ed).
 4. **Fixed Broken Origin Links:** Repaired unparsed PHP tag in Class VIII Annual Syllabus download link; removed dead `gfjc22.in` canonical/OG domain; fixed mismatched page titles.
 
 ## Credits

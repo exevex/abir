@@ -18,8 +18,8 @@ window.GF_SEARCH_INDEX = [
     title: "Leadership & Principal's Desk",
     path: "about/leadership.html",
     type: "About",
-    desc: "Message from Principal Sudip Kumar Patra (M.Sc., B.Ed) on holistic, philosophical, and lifelong education.",
-    keywords: "principal desk message sudip kumar patra leadership vision"
+    desc: "Message from Principal Easar Ahmed (M.Sc., B.Ed) on holistic, philosophical, and lifelong education.",
+    keywords: "principal desk message easar ahmed leadership vision"
   },
   {
     title: "School Motto & Aims",
