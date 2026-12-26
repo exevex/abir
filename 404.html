@@ -45,7 +45,7 @@
   <script>
     (function(){
       var p = window.location.pathname;
-      var base = p.indexOf("/guidance-foundation/") !== -1 ? "/guidance-foundation/" : "/";
+      var base = p.indexOf("/abir/") !== -1 ? "/abir/" : (p.indexOf("/guidance-foundation/") !== -1 ? "/guidance-foundation/" : "/");
       document.querySelectorAll("#navLinks a[data-path]").forEach(function(a){
         a.setAttribute("href", base + a.getAttribute("data-path"));
       });

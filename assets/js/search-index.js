@@ -1,4 +1,4 @@
-/* Site-wide search index built exclusively from migrated gfjc.in content and documents */
+/* Site-wide search index for Guidance Foundation */
 window.GF_SEARCH_INDEX = [
   {
     title: "Home — Guidance Foundation",
@@ -132,13 +132,6 @@ window.GF_SEARCH_INDEX = [
     type: "Contact",
     desc: "Talai, Jarur, Raghunathganj, Murshidabad, WB – 742235. Office: 8373088557, Hostel Supers, Emails, Timings (Mon–Fri 7am–5pm, Sat 10–11am), and Google Map.",
     keywords: "contact phone email address map timings 8373088557 7407918715 7409918715 8373088958 8373088542"
-  },
-  {
-    title: "Migration Audit & Conflict Report",
-    path: "audit.html",
-    type: "Compliance",
-    desc: "Full gfjc.in crawl audit, migrated assets checklist, broken origin APIs/links, and flagged contact number conflicts.",
-    keywords: "audit checklist migration conflict broken 7409918715 7407918715"
   },
   {
     title: "PDF: Annual Academic Calendar",
