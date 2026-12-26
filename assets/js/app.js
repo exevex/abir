@@ -13,6 +13,10 @@
 
   root.classList.add("js-ready");
 
+  // Prevent accidental pinch-zoom on Safari/WebKit during mobile scrolling
+  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+  document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+
   /* ------------------------------------------------------------------------
      1. THEME (Light / Dark)
   ------------------------------------------------------------------------ */
@@ -346,12 +350,19 @@
       });
     }
 
-    // Touch swipe for mobile view
+    // Touch swipe for mobile view (only when horizontal swipe clearly dominates vertical scroll)
     let touchStartX = 0;
-    heroStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    let touchStartY = 0;
+    heroStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
     heroStage.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 40) {
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         showSlide(dx < 0 ? idx + 1 : idx - 1);
         startTimer();
       }
