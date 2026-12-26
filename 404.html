@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) | Guidance Foundation</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    (function(){
+      var t = localStorage.getItem("gf_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <style>
+    :root { --bg:#f8f7f3; --surface:#ffffff; --text:#0f172a; --muted:#52607a; --brand:#0d259e; --accent:#b47510; --border:rgba(13,37,158,.15); }
+    [data-theme="dark"] { --bg:#070c1c; --surface:#0e1630; --text:#f1f5ff; --muted:#9aa8cc; --brand:#799fff; --accent:#f2be54; --border:rgba(162,189,255,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:1.5rem; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); }
+    .box { max-width:580px; width:100%; background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:clamp(1.75rem,4vw,2.75rem); text-align:center; box-shadow:0 20px 50px rgba(7,22,94,.12); }
+    .code { font-size:clamp(3.2rem,9vw,5rem); font-weight:800; line-height:1; color:var(--brand); margin:0 0 .4rem; letter-spacing:-.04em; }
+    h1 { font-size:1.55rem; margin:0 0 .65rem; }
+    p { color:var(--muted); line-height:1.6; margin:0 0 1.5rem; }
+    .links { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem; }
+    a { display:inline-flex; align-items:center; justify-content:center; padding:.68rem 1.25rem; border-radius:999px; font-weight:600; text-decoration:none; font-size:.92rem; }
+    .primary { background:#0d259e; color:#fff; }
+    .outline { border:1px solid var(--border); color:var(--brand); background:transparent; }
+    .foot { margin-top:1.75rem; font-size:.82rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="code">404</div>
+    <h1>We couldn’t find that page</h1>
+    <p>The page you requested may have moved during the Guidance Foundation website rebuild. Use the links below to jump directly to our main sections.</p>
+    <div class="links" id="navLinks">
+      <a class="primary" data-path="index.html" href="./index.html">Back to Home</a>
+      <a class="outline" data-path="admission/info.html" href="./admission/info.html">Admissions</a>
+      <a class="outline" data-path="academics/curriculum.html" href="./academics/curriculum.html">Curriculum &amp; Syllabus</a>
+      <a class="outline" data-path="disclosure/index.html" href="./disclosure/index.html">Mandatory Disclosure</a>
+      <a class="outline" data-path="contact/index.html" href="./contact/index.html">Contact Us</a>
+    </div>
+    <p class="foot">Guidance Foundation · Affiliation No. 2430300 | School No. 16053 · Credits: Abir Karmakar</p>
+  </main>
+  <script>
+    (function(){
+      var p = window.location.pathname;
+      var base = p.indexOf("/guidance-foundation/") !== -1 ? "/guidance-foundation/" : "/";
+      document.querySelectorAll("#navLinks a[data-path]").forEach(function(a){
+        a.setAttribute("href", base + a.getAttribute("data-path"));
+      });
+    })();
+  </script>
+</body>
+</html>

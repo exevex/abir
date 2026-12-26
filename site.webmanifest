@@ -1,0 +1,21 @@
+{
+  "name": "Guidance Foundation",
+  "short_name": "Guidance Foundation",
+  "description": "A premier CBSE English medium residential school in Raghunathganj, Murshidabad, West Bengal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f7f3",
+  "theme_color": "#0d259e",
+  "icons": [
+    {
+      "src": "./assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/brand/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}
